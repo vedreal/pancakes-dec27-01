@@ -2,6 +2,7 @@
 
 Metric amounts keep every quantity exact within the 200-character gate;
 the stiff-whipped white, folded in after the rest, is the height trick.
+The LINE constant below is the submitted recipe and must stay one line.
 """
 
 import os
@@ -13,9 +14,11 @@ LINE = (
 )
 
 
-def main():
+def main() -> None:
     # Gate self-check: one line, 1-200 characters, not only whitespace.
-    assert "\n" not in LINE and 1 <= len(LINE) <= 200 and LINE.strip()
+    assert "\n" not in LINE and 1 <= len(LINE) <= 200 and LINE.strip(), (
+        "LINE must be a single non-empty line of at most 200 characters"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
